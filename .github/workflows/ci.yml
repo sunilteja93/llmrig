@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
+          - ubuntu-24.04
           - macos-latest
           - windows-latest
         python-version:
@@ -46,6 +46,7 @@ jobs:
       - name: Verify installed CLI
         run: |
           llmrig --version
+          llmrig preflight --help
           llmrig check
 
       - name: Verify macOS editable CLI outside checkout

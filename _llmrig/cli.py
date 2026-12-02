@@ -719,6 +719,7 @@ def _print_augmented_help() -> int:
 
     legacy.build_parser().print_help()
     print("\nRuntime intelligence:")
+    print("  preflight MODEL     Inspect remote Safetensors footprint without downloads.")
     print("  runtimes            Inspect oMLX, Ollama, MLX-LM, and llama.cpp readiness.")
     print("\nv0.9 Autopilot:")
     print("  plan MODEL          Build a deterministic, read-only execution plan.")
@@ -739,6 +740,10 @@ def _print_augmented_help() -> int:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     values = list(sys.argv[1:] if argv is None else argv)
+    if values and values[0] == "preflight":
+        import llmrig as legacy
+        from .preflight import command
+        return command(values[1:], legacy)
     if values and values[0] == "runtimes":
         return command_runtimes(_runtimes_parser().parse_args(values[1:]))
     if values and values[0] == "report":

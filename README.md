@@ -233,6 +233,17 @@ Every applied workflow emits a privacy-safe receipt: plan ID, receipt ID, model/
 
 Verified measurements persist locally as graph-shaped evidence across machine × model × artifact × quantization × runtime × context × measurement. Predictions and measurements are stored as separate facts; calibration deltas are computed only when the same metric exists on both sides. No community upload happens by default.
 
+## Frontier model preflight
+
+Inspect an exact Hugging Face repository without downloading weights or starting runtimes:
+
+```bash
+llmrig preflight Amazon-FMR/Ergo
+llmrig preflight Amazon-FMR/Ergo --json
+```
+
+Preflight reports the serialized footprint of a complete listed Safetensors set, repository revision, declared precision, and its ratio to total system RAM. Ambiguous or incomplete metadata stays unknown. This is not a peak inference memory estimate, runtime compatibility claim, or benchmark; offloading and alternative conversions are not assessed. Existing execution planning remains unchanged.
+
 ## Runtime intelligence
 
 ```bash
