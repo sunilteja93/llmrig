@@ -17,7 +17,9 @@
 
 ## Start here
 
-**Install LLMRig v0.11.0** using isolated [`pipx`](https://pipx.pypa.io/).
+**New:** inspect frontier model weight footprints before downloading: `llmrig preflight Amazon-FMR/Ergo`.
+
+**Install LLMRig v0.12.0** using isolated [`pipx`](https://pipx.pypa.io/).
 See the [installation guide](https://github.com/sunilteja93/llmrig/blob/main/docs/INSTALL.md) for platform-specific setup.
 
 ~~~bash
@@ -233,7 +235,7 @@ Every applied workflow emits a privacy-safe receipt: plan ID, receipt ID, model/
 
 Verified measurements persist locally as graph-shaped evidence across machine × model × artifact × quantization × runtime × context × measurement. Predictions and measurements are stored as separate facts; calibration deltas are computed only when the same metric exists on both sides. No community upload happens by default.
 
-## Frontier model preflight
+## New in v0.12.0: Frontier Model Preflight
 
 Inspect an exact Hugging Face repository without downloading weights or starting runtimes:
 
@@ -243,6 +245,8 @@ llmrig preflight Amazon-FMR/Ergo --json
 ```
 
 Preflight reports the serialized footprint of a complete listed Safetensors set, repository revision, declared precision, and its ratio to total system RAM. Ambiguous or incomplete metadata stays unknown. This is not a peak inference memory estimate, runtime compatibility claim, or benchmark; offloading and alternative conversions are not assessed. Existing execution planning remains unchanged.
+
+**Day-zero Ergo validation** on one Apple M4 Max (48 GiB), December 1, 2026: MXFP4 626.06 GB (12.15x RAM), MXFP8 1167.23 GB (22.65x), BF16 2215.74 GB (42.99x). All three matched a separate metadata audit; no inference was run. See the [reproducible field notes](https://github.com/sunilteja93/llmrig/blob/main/docs/RELEASE_NOTES_v0.12.0.md) for revisions and limitations.
 
 ## Runtime intelligence
 
@@ -308,7 +312,7 @@ The SDK prints nothing and never exits the process. `SolveResult` and `SolveCand
 
 ## Installation
 
-For LLMRig v0.10.0, use the published package via
+For LLMRig v0.12.0, use the package via
 [`pipx`](https://pipx.pypa.io/) or a clean virtual environment:
 
 ```bash

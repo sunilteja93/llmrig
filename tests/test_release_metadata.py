@@ -15,6 +15,12 @@ class ReleaseMetadataTests(unittest.TestCase):
         self.assertIsNotNone(citation_match)
         self.assertEqual(citation_match.group(1), llmrig.VERSION)
         self.assertIn(f"## {llmrig.VERSION} - ", changelog)
+        if llmrig.VERSION == "0.12.0":
+            self.assertIn("date-released: 2026-12-02", citation)
+            readme = (root / "README.md").read_text(encoding="utf-8")
+            self.assertIn("Install LLMRig v0.12.0", readme)
+            self.assertIn("llmrig preflight Amazon-FMR/Ergo", readme)
+            self.assertTrue((root / "docs/RELEASE_NOTES_v0.12.0.md").exists())
         if llmrig.VERSION == "0.11.0":
             self.assertIn("date-released: 2026-10-18", citation)
             readme = (root / "README.md").read_text(encoding="utf-8")
