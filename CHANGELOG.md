@@ -2,6 +2,13 @@
 
 All notable changes to LLMRig will be documented here.
 
+## 0.12.0 - 2026-12-02
+
+- Add read-only Frontier Model Preflight for complete remote Safetensors weight sets, with revision provenance, declared precision, byte counts, RAM ratio and serialized weight shortfall.
+- Fail closed on ambiguous, incomplete or conflicting size metadata; keep runtime compatibility and inference separate.
+- Validate all three Amazon Ergo variants against a separate metadata audit on an Apple M4 Max 48 GiB; no weight downloads or inference.
+- Pin Ubuntu CI to 24.04 to preserve Python 3.9 testing and smoke-test the installed preflight command.
+
 ## 0.11.0 - 2026-10-18
 
 ### LLMRig Rescue (experimental)

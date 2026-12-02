@@ -3,11 +3,11 @@
 LLMRig is a Python 3.9+ command-line tool. It **does not install** Ollama,
 oMLX, MLX-LM or llama.cpp just because you installed the CLI.
 
-**Published release: v0.10.0.** Use the stable PyPI package for
+**Target release: v0.12.0.** Use the stable PyPI package for
 the demonstrated `runtimes`, model-specific `doctor`, `plan`,
 `run` and `report` flows. If the new version has not propagated
 to your package index yet, check
-[the GitHub release](https://github.com/sunilteja93/llmrig/releases/tag/v0.10.0)
+[the GitHub release](https://github.com/sunilteja93/llmrig/releases/tag/v0.12.0)
 before retrying. Installation does not start or install model runtimes.
 
 ## Recommended: isolated pipx installation
@@ -37,7 +37,7 @@ pipx upgrade llmrig
 ```
 
 Inspect `llmrig --help` for `runtimes`, `doctor`, `plan`, `run`,
-`verify` and `report`. Probe commands must not download model weights.
+`verify`, `report` and `preflight`. Probe commands must not download model weights.
 
 For development from unreleased source, install an exact Git commit:
 `pipx install 'git+https://github.com/sunilteja93/llmrig.git@COMMIT_SHA'`,
@@ -77,8 +77,8 @@ Do not infer that editable installation succeeded solely from
 
 ## PyPI release vs GitHub source
 
-The documented first-run workflow targets the published v0.10.0 CLI.
-Pin `llmrig==0.10.0` in reproducible Python environments, or use the
+The documented first-run workflow targets the v0.12.0 CLI once published.
+Pin `llmrig==0.12.0` in reproducible Python environments, or use the
 exact Git tag/commit if testing unreleased changes.
 Do not assume a model runtime is installed just because the CLI is available.
 
