@@ -97,7 +97,7 @@ class BenchmarkContextTests(unittest.TestCase):
                 self.assertIn(warning, markdown)
                 self.assertIn(warning, stdout)
                 passport = llmrig.passport_from_benchmark_result(result).to_dict()
-                self.assertIn(warning, passport["warnings"])
+                self.assertIn(warning, passport["measurement"]["warnings"])
                 self.assertEqual(llmrig.validate_passport(passport), [])
 
 
