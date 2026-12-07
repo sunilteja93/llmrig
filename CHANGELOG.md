@@ -2,6 +2,11 @@
 
 All notable changes to LLMRig will be documented here.
 
+## Unreleased
+
+- Preserve the requested Ollama benchmark context for warm-up, throughput and correctness smoke tests, including allocations above 32K.
+- Sample resident runtime context and memory after throughput, disclose mismatched or unavailable allocation evidence in benchmark reports and passports, and clarify that short prompts do not validate full context capacity.
+
 ## 0.12.0 - 2026-12-02
 
 - Add read-only Frontier Model Preflight for complete remote Safetensors weight sets, with revision provenance, declared precision, byte counts, RAM ratio and serialized weight shortfall.
