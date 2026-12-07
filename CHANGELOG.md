@@ -2,7 +2,7 @@
 
 All notable changes to LLMRig will be documented here.
 
-## Unreleased
+## 0.12.1 - 2026-12-07
 
 - Preserve the requested Ollama benchmark context for warm-up, throughput and correctness smoke tests, including allocations above 32K.
 - Sample resident runtime context and memory after throughput, disclose mismatched or unavailable allocation evidence in benchmark reports and passports, and clarify that short prompts do not validate full context capacity.

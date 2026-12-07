@@ -19,7 +19,7 @@
 
 **New:** inspect frontier model weight footprints before downloading: `llmrig preflight Amazon-FMR/Ergo`.
 
-**Install LLMRig v0.12.0** using isolated [`pipx`](https://pipx.pypa.io/).
+**Install LLMRig v0.12.1** using isolated [`pipx`](https://pipx.pypa.io/).
 See the [installation guide](https://github.com/sunilteja93/llmrig/blob/main/docs/INSTALL.md) for platform-specific setup.
 
 ~~~bash
@@ -312,7 +312,7 @@ The SDK prints nothing and never exits the process. `SolveResult` and `SolveCand
 
 ## Installation
 
-For LLMRig v0.12.0, use the package via
+For LLMRig v0.12.1, use the package via
 [`pipx`](https://pipx.pypa.io/) or a clean virtual environment:
 
 ```bash
