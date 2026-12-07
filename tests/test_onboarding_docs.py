@@ -43,7 +43,7 @@ class OnboardingDocsTests(unittest.TestCase):
     def test_installation_guide_does_not_confuse_unreleased_main_and_pypi(self):
         guide = (ROOT / "docs/INSTALL.md").read_text(encoding="utf-8")
         self.assertIn("PyPI", guide)
-        self.assertIn("v0.12.0", guide)
+        self.assertIn("v0.12.1", guide)
         self.assertIn("exact Git commit", guide)
         self.assertIn("(cd /tmp", guide)
         self.assertIn("pipx ensurepath", guide)
