@@ -3568,6 +3568,14 @@ def benchmark_markdown(result: Dict[str, Any]) -> str:
         lines.append(
             f"- Model resident on accelerator: `~{running.get('accelerator_percent')}%`"
         )
+    if result.get("context_verification"):
+        lines.append(f"- Context allocation verification: `{result['context_verification']}`")
+        reported = running.get("context_length")
+        if type(reported) is int and reported > 0:
+            lines.append(f"- Ollama-reported context after throughput: `{reported}` tokens")
+        for warning in result.get("warnings") or []:
+            lines.append(f"- Warning: {warning}")
+        lines.append("- Short prompts do not verify full context capacity.")
     if memory_before.get("swap_used_gib") is not None:
         lines.append(f"- Swap before benchmark: `{memory_before.get('swap_used_gib')} GiB`")
     if memory_after.get("swap_used_gib") is not None:
@@ -3868,7 +3876,9 @@ def passport_from_benchmark_result(result: Dict[str, Any]) -> BenchmarkPassport:
         hardware=passport_hardware(result.get("hardware") or {}),
         workload=workload,
         raw_samples=result.get("throughput_runs") or [],
-        warnings=("performance measurements do not establish model quality",),
+        warnings=("performance measurements do not establish model quality",
+                  "short prompts do not establish full context capacity",
+                  *(result.get("warnings") or ())),
     )
 
 
@@ -4108,13 +4118,30 @@ def run_benchmark(
             metrics["wall_seconds"] = round(time.perf_counter() - started, 4)
             timed.append(metrics)
 
+        # Sample the resident runtime and memory before correctness requests.
+        running = running_model_details(host, model)
+        loaded_after = memory_snapshot()
+        reported_context = running.get("context_length")
+        if type(reported_context) is not int or reported_context <= 0:
+            context_verification = "unknown"
+            context_warning = "Ollama did not report a usable context length; allocation is unverified."
+        elif reported_context != context:
+            context_verification = "mismatch"
+            context_warning = (
+                f"Ollama-reported context {reported_context:,} differs from "
+                f"requested context {context:,}; throughput may not reflect the requested allocation."
+            )
+        else:
+            context_verification = "matched"
+            context_warning = None
+
         print("Running lightweight correctness smoke tests...")
         for name, prompt, expected, check in SMOKE_TESTS:
             response = ollama_generate(
                 host,
                 model,
                 prompt,
-                min(context, 32_768),
+                context,
                 48,
                 think=False,
                 timeout=BENCH_REQUEST_TIMEOUT,
@@ -4131,8 +4158,6 @@ def run_benchmark(
             )
             print(f"  {'PASS' if passed else 'FAIL'}  {name}: {clip(text, 80)}")
 
-        running = running_model_details(host, model)
-        loaded_after = memory_snapshot()
     finally:
         # A benchmark must not leave its model resident when another model may be
         # benchmarked next. Ollama keep_alive=0 is the documented immediate-unload path.
@@ -4178,9 +4203,10 @@ def run_benchmark(
         "hardware": shareable_hardware_profile(),
         "ollama": shareable_ollama_info(),
         "running_model": running,
+        "context_verification": context_verification,
+        "warnings": [context_warning] if context_warning else [],
         "memory_before": before,
-        # Kept for backwards compatibility: this is the snapshot while the model
-        # is still loaded at the end of the benchmark workload.
+        # Snapshot while the model is resident after the measured throughput phase.
         "memory_after": loaded_after,
         "memory_after_unload": after_unload,
         "isolated_models_before_benchmark": isolated_models,
@@ -4194,6 +4220,8 @@ def run_benchmark(
             "Memory values are snapshots, not peak-memory measurements.",
             "macOS may retain allocated swap space after memory pressure has ended, so swap usage is not expected to return immediately to zero.",
             "Longer context allocations can increase memory use and change performance.",
+            "Short prompts test throughput at a requested allocation, not full context capacity or long-prompt retention.",
+            "Runtime context is a snapshot after the throughput phase, not proof of every request\'s effective context.",
         ],
     }
 
@@ -4217,8 +4245,12 @@ def run_benchmark(
     )
     if running.get("accelerator_percent") is not None:
         print(f"Model resident on accelerator during benchmark: ~{running['accelerator_percent']}%")
-    if running.get("context_length"):
+    if type(running.get("context_length")) is int and running["context_length"] > 0:
         print(f"Ollama-reported context: {running['context_length']:,}")
+    print(f"Context allocation verification: {context_verification}")
+    if context_warning:
+        print(f"Warning: {context_warning}")
+    print("Short prompts do not verify full context capacity.")
     if loaded_after.get("swap_used_gib") is not None:
         print(f"Swap while model was loaded: {loaded_after['swap_used_gib']} GiB")
     if after_unload.get("swap_used_gib") is not None:
