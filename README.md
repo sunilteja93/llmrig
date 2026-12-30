@@ -17,9 +17,13 @@
 
 ## Start here
 
-**New:** inspect frontier model weight footprints before downloading: `llmrig preflight Amazon-FMR/Ergo`.
+**New in v0.13.0:** Compare two installed Ollama models with your own prompts.
+Run `llmrig battle llama3.2:1b llama3.2:3b`, vote before seeing the labels,
+and see how often you preferred each model. [Battle guide](https://github.com/sunilteja93/llmrig/blob/main/docs/RELEASE_NOTES_v0.13.0.md).
 
-**Install LLMRig v0.12.1** using isolated [`pipx`](https://pipx.pypa.io/).
+Inspect frontier model weight footprints before downloading: `llmrig preflight Amazon-FMR/Ergo`.
+
+**Install LLMRig v0.13.0** using isolated [`pipx`](https://pipx.pypa.io/).
 See the [installation guide](https://github.com/sunilteja93/llmrig/blob/main/docs/INSTALL.md) for platform-specific setup.
 
 ~~~bash
@@ -312,7 +316,7 @@ The SDK prints nothing and never exits the process. `SolveResult` and `SolveCand
 
 ## Installation
 
-For LLMRig v0.12.1, use the package via
+For LLMRig v0.13.0, use the package via
 [`pipx`](https://pipx.pypa.io/) or a clean virtual environment:
 
 ```bash

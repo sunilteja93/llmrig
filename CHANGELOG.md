@@ -2,6 +2,11 @@
 
 All notable changes to LLMRig will be documented here.
 
+## 0.13.0 - 2026-12-29
+
+- Add `llmrig battle` for blind comparisons of two installed Ollama models using interactive prompts or a UTF-8 prompt file.
+- Reveal model names, generation speed and resident size after voting. Summarize wins, ties and skipped rounds in memory.
+
 ## 0.12.1 - 2026-12-07
 
 - Preserve the requested Ollama benchmark context for warm-up, throughput and correctness smoke tests, including allocations above 32K.
