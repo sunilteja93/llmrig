@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Vadlamani
     given-names: Sunil Kumar
-version: 0.12.1
-date-released: 2026-12-07
+version: 0.13.0
+date-released: 2026-12-29
 repository-code: "https://github.com/sunilteja93/llmrig"
 url: "https://github.com/sunilteja93/llmrig"
 license: MIT
